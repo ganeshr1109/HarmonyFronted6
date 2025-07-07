@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Registration.css';
+import Footer from '../Footer';
 
 const Register = () => {
   const navigate = useNavigate();
@@ -33,7 +34,7 @@ const Register = () => {
 
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:4001/api/users/signup', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -65,6 +66,7 @@ const Register = () => {
   };
 
   return (
+    <>
     <div className="reg-wrapper">
       <form className="reg-form" onSubmit={handleSubmit}> 
         <h2>Create Your Account</h2>
@@ -126,6 +128,8 @@ const Register = () => {
         </div>
       </form>
     </div>
+    <Footer/>
+    </>
   );
 };
 

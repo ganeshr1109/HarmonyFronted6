@@ -12,7 +12,7 @@ const Description = () => {
 
   useEffect(() => {
     const fetchProduct = async () => {
-      try {
+     try {
         const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
         console.log("✅ All Products from API:", res.data); // 🔍 View all products
 
@@ -20,8 +20,7 @@ const Description = () => {
         setSelectedProduct(product);
         if (product) {
           setActiveImage(`/${product.image}`);
-        }
-      } catch (error) {
+        }}catch (error) {
         console.error("❌ Failed to fetch product:", error);
       } finally {
         setLoading(false);
@@ -130,7 +129,7 @@ const Description = () => {
                 </li>
               </ul>
             </div>
-            <div className="empty-space col-xs-b30 col-sm-b60"></div>
+          
           </div>
         </div>
       </div>

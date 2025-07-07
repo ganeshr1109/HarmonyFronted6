@@ -1,34 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 
 const Footer = () => {
-  const [showFooter, setShowFooter] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollHeight = document.documentElement.scrollHeight;
-      const scrollPosition = window.innerHeight + window.scrollY;
-      setShowFooter(scrollHeight - scrollPosition < 100);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // initial check
-
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
   return (
     <footer
       style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        width: '100vw',
         backgroundColor: '#2c2c2c',
         color: '#bbb',
-        zIndex: 1,
-        transform: showFooter ? 'translateY(0)' : 'translateY(100%)',
-        transition: 'transform 0.3s ease-in-out',
         padding: '20px 15px',
+        width: '100%',
       }}
     >
       <div className="container-fluid">
@@ -43,7 +22,10 @@ const Footer = () => {
           </div>
 
           {/* Social Links */}
-          <div style={{ letterSpacing: '30px' }} className="col-md-6 col-sm-12 text-center mb-3 mb-md-0">
+          <div
+            style={{ letterSpacing: '30px' }}
+            className="col-md-6 col-sm-12 text-center mb-3 mb-md-0"
+          >
             <a href="#" className="mx-2" style={{ color: '#bbb' }} aria-label="Facebook">
               <i className="fa fa-facebook fa-lg"></i>
             </a>
@@ -61,7 +43,7 @@ const Footer = () => {
           {/* Payment Icons */}
           <div className="col-md-3 col-sm-12 text-center text-md-right">
             <img
-              src='/img/thumbnail-7.jpg'
+              src="/img/thumbnail-7.jpg"
               alt="Visa"
               style={{ height: '24px', marginLeft: '10px' }}
             />

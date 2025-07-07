@@ -1,7 +1,7 @@
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 import Header from './Header';
-import Footer from './Footer';
+
 
 import './App.css';
 import './css/bootstrap.min.css';
@@ -49,9 +49,9 @@ function App() {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/profile" element={<Profile />} />*/}
-      </Routes>
-
-      <Footer />
+    </Routes>
+       {/*<Footer /> */}
+      
     </div>
   );
 }

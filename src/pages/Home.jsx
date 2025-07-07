@@ -4,7 +4,7 @@ import Slide from '../Components/Slide';
 import Product from './Product';
 import Submail from '../Components/Submail';
 import Registration from '../Components/Registration';
-
+import Footer from '../Footer';
 const Home = () => {
   return (
     <>
@@ -19,6 +19,8 @@ const Home = () => {
       </div>
        
       <Submail/>
+    <Footer/>
+     
     </>
   );
 };

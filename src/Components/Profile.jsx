@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from 'react';
+import '../Profile.css';
+import Footer from '../Footer';
 
 const Profile = () => {
   const [profile, setProfile] = useState({
@@ -9,184 +11,192 @@ const Profile = () => {
     address: '',
     state: '',
     city: '',
-    pincode: ''
+    pincode: '',
   });
 
+  const [profileImage, setProfileImage] = useState('');
   const [editMode, setEditMode] = useState(false);
-  const [originalProfile, setOriginalProfile] = useState({});
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const user = JSON.parse(localStorage.getItem('user'));
+    const savedImage = localStorage.getItem('profileImage');
     if (user) {
       setProfile(user);
-      setOriginalProfile(user);
+      if (savedImage) setProfileImage(savedImage);
     } else {
-      window.location.href = '/login'; // Redirect if not logged in
+      window.location.href = '/login';
     }
   }, []);
+
+  useEffect(() => {
+    calculateProgress();
+  }, [profile, profileImage]);
+
+  const calculateProgress = () => {
+    const filledFields = Object.entries(profile)
+      .filter(([key]) => key !== 'id')
+      .filter(([, value]) => value && value.toString().trim() !== '').length;
+
+    const totalFields = Object.keys(profile).length - 1;
+    let percent = Math.round((filledFields / totalFields) * 100);
+
+    if (percent === 100 && !profileImage) {
+      percent = 90;
+    }
+
+    setProgress(percent);
+  };
 
   const handleChange = (e) => {
     setProfile({ ...profile, [e.target.name]: e.target.value });
   };
 
-  const handleEdit = () => setEditMode(true);
-
-  const handleLogout = () => {
-    localStorage.removeItem('user');
-    localStorage.removeItem('token');
-    window.location.href = '/login';
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     try {
-      const userId = profile.id;
+      const token = localStorage.getItem('token');
 
-      const response = await fetch(`http://localhost:4001/api/users/${userId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/${profile.id}`, {
         method: 'PUT',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(profile)
+        body: JSON.stringify(profile),
       });
 
-      const result = await response.json();
-
-      if (response.ok) {
+      const result = await res.json();
+      if (res.ok) {
         alert('Profile updated successfully!');
-        setOriginalProfile(result.user);
         localStorage.setItem('user', JSON.stringify(result.user));
         setEditMode(false);
       } else {
         alert(result.message || 'Update failed');
       }
-    } catch (error) {
-      console.error('❌ Update error:', error);
+    } catch (err) {
+      console.error(err);
       alert('Something went wrong');
     }
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64Image = reader.result;
+        setProfileImage(base64Image);
+        localStorage.setItem('profileImage', base64Image);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const radius = 45;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (progress / 100) * circumference;
+
   return (
-    <div style={wrapperStyle}>
-      <form style={formStyle} onSubmit={handleSubmit}>
-        <h2 style={titleStyle}>My Profile</h2>
-        <div style={gridStyle}>
-          {[
-            { label: 'Full Name', name: 'fullname', type: 'text' },
-            { label: 'Email', name: 'email', type: 'email' },
-            { label: 'Contact Number', name: 'contact_number', type: 'text' },
-            { label: 'Address', name: 'address', type: 'text' },
-            { label: 'State', name: 'state', type: 'text' },
-            { label: 'City', name: 'city', type: 'text' },
-            { label: 'Pincode', name: 'pincode', type: 'text' }
-          ].map((field) => (
-            <div style={fieldStyle} key={field.name}>
-              <label>{field.label}</label>
-              <input
-                type={field.type}
-                name={field.name}
-                value={profile[field.name]}
-                onChange={handleChange}
-                disabled={!editMode}
-                placeholder={`Enter your ${field.label.toLowerCase()}`}
-                style={inputStyle}
+    <>
+      <div className="profile-page-wrapper">
+        <aside className="sidebar" style={{ textAlign: 'left' }}>
+          <nav>
+            <ul>
+              <li>My Profile</li>
+            </ul>
+          </nav>
+        </aside>
+
+        <main className="main-content">
+          <section className="profile-card">
+            <h2 style={{ fontSize: '25px', fontWeight: 'bold' }}>
+              Welcome, {profile.fullname || 'User'}
+            </h2>
+            <small>{new Date().toLocaleString()}</small>
+
+            <input
+              type="file"
+              id="profileImageInput"
+              accept="image/*"
+              style={{ display: 'none' }}
+              onChange={handleImageChange}
+            />
+
+            <label htmlFor="profileImageInput" className="image-progress-container">
+              <svg width="100" height="100">
+                <circle className="circle-bg" cx="50" cy="50" r={radius} />
+                <circle
+                  className="circle-progress"
+                  cx="50"
+                  cy="50"
+                  r={radius}
+                  strokeDasharray={circumference}
+                  strokeDashoffset={offset}
+                />
+              </svg>
+              <img
+                src={profileImage || '/img/stabilizer image/profile1.jpg'}
+                alt="User"
+                className="profile-img"
               />
-            </div>
-          ))}
-        </div>
+              <div className="percent-text-below">
+                {progress === 100 ? 'My Profile 100%' : `${progress}% Complete`}
+              </div>
+            </label>
 
-        <div style={buttonRowStyle}>
-          <button type="button" onClick={handleLogout} style={logoutBtnStyle}>
-            Logout
-          </button>
-          <button type="button" onClick={handleEdit} style={editBtnStyle}>
-            Edit
-          </button>
-          <button type="submit" disabled={!editMode} style={submitBtnStyle}>
-            Submit
-          </button>
-        </div>
-      </form>
-    </div>
+            {progress === 90 && !profileImage && (
+              <div className="warning-text" style={{ color: 'orange', marginTop: '10px' }}>
+                Upload profile picture to complete your profile
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} className="profile-form">
+              <div className="row" style={{ textAlign: 'left' }}>
+                {[
+                  { label: 'Customer Name', name: 'fullname' },
+                  { label: 'Email', name: 'email' },
+                  { label: 'Mobile Number', name: 'contact_number' },
+                  { label: 'Shipping Address', name: 'address' },
+                  { label: 'State', name: 'state' },
+                  { label: 'City', name: 'city' },
+                  { label: 'Pin Code', name: 'pincode' },
+                ].map(({ label, name }) => (
+                  <div className="col-md-6" key={name}>
+                    <label htmlFor={name}>{label}</label>
+                    <input
+                      className="form-control"
+                      type="text"
+                      id={name}
+                      name={name}
+                      value={profile[name]}
+                      onChange={handleChange}
+                      placeholder={`Enter ${label.toLowerCase()}`}
+                      disabled={!editMode}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <div className="button-group">
+                <button
+                  type="button"
+                  className="btn-red"
+                  onClick={() => setEditMode((prev) => !prev)}
+                >
+                  {editMode ? 'Cancel' : 'Edit'}
+                </button>
+                <button type="submit" className="btn-red" disabled={!editMode}>
+                  Submit
+                </button>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+      <Footer />
+    </>
   );
-};
-
-// 🔹 Styles
-const wrapperStyle = {
-  display: 'flex',
-  justifyContent: 'center',
-  padding: '50px',
-  backgroundColor: '#f4f6f8',
-  minHeight: '100vh'
-};
-
-const formStyle = {
-  backgroundColor: '#fff',
-  padding: '40px',
-  borderRadius: '10px',
-  boxShadow: '0 8px 20px rgba(0, 0, 0, 0.1)',
-  width: '100%',
-  maxWidth: '800px'
-};
-
-const titleStyle = {
-  textAlign: 'center',
-  marginBottom: '30px',
-  fontSize: '26px',
-  color: '#333'
-};
-
-const gridStyle = {
-  display: 'grid',
-  gridTemplateColumns: '1fr 1fr',
-  gap: '20px'
-};
-
-const fieldStyle = {
-  display: 'flex',
-  flexDirection: 'column'
-};
-
-const inputStyle = {
-  padding: '10px',
-  border: '1px solid #ccc',
-  borderRadius: '6px',
-  marginTop: '5px'
-};
-
-const buttonRowStyle = {
-  display: 'flex',
-  justifyContent: 'flex-end',
-  marginTop: '30px',
-  gap: '15px'
-};
-
-const editBtnStyle = {
-  padding: '10px 25px',
-  backgroundColor: '#007bff',
-  color: '#fff',
-  border: 'none',
-  borderRadius: '6px',
-  cursor: 'pointer'
-};
-
-const submitBtnStyle = {
-  padding: '10px 25px',
-  backgroundColor: '#28a745',
-  color: '#fff',
-  border: 'none',
-  borderRadius: '6px',
-  cursor: 'pointer'
-};
-
-const logoutBtnStyle = {
-  padding: '10px 25px',
-  backgroundColor: '#dc3545',
-  color: '#fff',
-  border: 'none',
-  borderRadius: '6px',
-  cursor: 'pointer'
 };
 
 export default Profile;

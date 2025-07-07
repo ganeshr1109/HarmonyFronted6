@@ -60,7 +60,7 @@ function Header() {
 
   return (
     <header>
-      {/* Header Top */}
+      {/* Header Top *
       <div className={`header-top ${hideHeaderTop ? 'hidden' : ''}`}>
         <div className="content-margins">
           <div className="row">
@@ -80,7 +80,7 @@ function Header() {
           </div>
         </div>
       </div>
-
+/}
       {/* Header Bottom */}
       <div className="header-bottom">
         <div className="content-margins">

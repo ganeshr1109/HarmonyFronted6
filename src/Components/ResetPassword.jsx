@@ -26,8 +26,8 @@ const ResetPassword = () => {
       return setError('Passwords do not match.');
     }
 
-    try {
-      const res = await axios.post('http://localhost:4001/api/users/reset-password', {
+   try {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/reset-password`, {
         token,
         newPassword,
       });

@@ -1,5 +1,5 @@
 import React from 'react';
-
+import Footer from '../Footer';
 const Contact = () => {
   return (
     <>
@@ -122,7 +122,9 @@ const Contact = () => {
       </div>
 
       <br /><br /><br />
+      <Footer/>
     </>
+    
   );
 };
 
