@@ -1,0 +1,42 @@
+.content-wrapper.tandp-page {
+  font-family: Arial, sans-serif;
+  max-width: 100%;
+  padding: 20px;
+  background: none;
+  box-sizing: border-box;
+}
+
+/* Heading */
+.tandp-heading {
+  color: #111;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-transform: none;
+  border-bottom: none;
+}
+
+/* Paragraph text */
+.tandp-page p {
+  font-size: 16px;
+  color: #000;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Links */
+.tandp-link {
+  color: #0b57d0;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tandp-heading {
+    font-size: 24px;
+  }
+
+  .tandp-page p {
+    font-size: 14px;
+  }
+}

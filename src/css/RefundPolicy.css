@@ -1,0 +1,69 @@
+/* Wrapper for entire content */
+.content-wrapper {
+  font-family: Arial, sans-serif;
+  max-width: 100%;
+  padding: 20px;
+  background-color: #fff; /* Optional: Can remove if parent already white */
+  box-sizing: border-box;
+}
+
+/* Centered content box */
+.content-wrapper > div {
+  display: flex;
+  justify-content: center;
+}
+
+/* Inner content layout */
+.content-wrapper > div > div {
+  text-align: left;
+  max-width: 1015px;
+  width: 100%;
+ 
+}
+
+/* Headings */
+.content-wrapper h1 {
+  color: #111;
+  font-size: 40px;
+  margin-bottom: 20px;
+ text-align: left;
+  padding-bottom: 0px;
+}
+
+/* Paragraph text */
+.content-wrapper p {
+  font-size: 16px;
+  color: #000;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+
+
+.content-wrapper li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #000;
+}
+
+/* Links */
+.content-wrapper a {
+  color: #0b57d0;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .content-wrapper > div > div {
+    padding: 0px;
+  }
+
+  .content-wrapper h1 {
+    font-size: 24px;
+  }
+
+  .content-wrapper p,
+  .content-wrapper li {
+    font-size: 16px;
+  }
+}

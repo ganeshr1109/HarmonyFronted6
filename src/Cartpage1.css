@@ -1,0 +1,106 @@
+.cart-container1 {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 50px;
+  background-color: #fff !important;
+  flex-wrap: wrap;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.cart-section1,
+.summary-section1 {
+  border: 1px solid #ccc;
+  padding: 20px;
+  border-radius: 12px;
+  background-color: #fff !important;
+  width: 480px;
+}
+
+.cart-title1 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.cart-info1 {
+  margin-bottom: 10px;
+}
+
+.cart-item1 {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.product-image1 {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+}
+
+.item-details1 {
+  flex: 1;
+}
+
+.quantity-control1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  margin: 5px 0;
+}
+
+.price1 {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.delete-icon1 {
+  font-size: 20px;
+  cursor: pointer;
+  color: #444;
+}
+
+.continue-btn1 {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 16px;
+  background-color: #5c3d00;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.summary-title1 {
+  margin-bottom: 10px;
+}
+
+.summary-note1 {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.summary-line1 {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.total1 {
+  font-weight: bold;
+}
+
+.order-btn1 {
+  width: 100%;
+  padding: 12px;
+  background-color: #5c3d00;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  margin-top: 15px;
+  cursor: pointer;
+}

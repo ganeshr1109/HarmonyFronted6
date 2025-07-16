@@ -3,7 +3,7 @@ import Card from '../Card';
 import axios from 'axios';
 import Footer from '../Footer';
 
-const itemsPerPage = 6;
+const itemsPerPage = 8;
 
 const Product = ({ source = 'product' }) => {
   const [productData, setProductData] = useState([]);
@@ -13,8 +13,7 @@ const Product = ({ source = 'product' }) => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-       const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
-
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/products`);
         setProductData(res.data);
       } catch (error) {
         console.error('❌ Error fetching products:', error);
@@ -27,11 +26,23 @@ const Product = ({ source = 'product' }) => {
   const startIndex = (currentPage - 1) * itemsPerPage;
   const currentItems = productData.slice(startIndex, startIndex + itemsPerPage);
 
+       const wrapperStyle = {
+    width: "100vw",
+    position: "relative",
+    left: 0,
+    margin: 0,
+    padding: 0,
+  };
+
+  const sectionStyle = {
+    width: "100%",
+  };
+
   return (
     <>
       {/* Main Product Content */}
-      <div className="container-fluid p-0" style={{ marginTop: '-100px' }}>
-        <div className="container py-5" style={{ paddingTop: '135px' }}>
+      <div  style={{ marginTop: '-100px' }}>
+        <div className="container py-5" style={{ width:'90%',paddingTop: '135px' }}>
           <div className="row">
             {currentItems.map((product) => (
               <Card key={product.id} product={product} source={source} />
@@ -102,8 +113,13 @@ const Product = ({ source = 'product' }) => {
         <br />
       {/* ✅ Full width Footer outside all containers */}
       {source !== 'home' && (
-        <div style={{ width: '142%' ,marginLeft:'-249px' }}>
-          <Footer />
+        <div >
+          <div style={wrapperStyle}>
+            <div style={sectionStyle}>
+<Footer />
+            </div>
+          </div>
+          
         </div>
       )}
     </>

@@ -1,0 +1,103 @@
+/* Wrapper */
+.spec-wrapper {
+  font-family: Arial, sans-serif;
+  max-width: 100%;
+}
+
+/* Expand/Collapse Button */
+.expand-btn {
+  padding: 10px 20px;
+  background-color: #000;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.arrow {
+  margin-left: 5px;
+}
+
+/* Each section block */
+.spec-section {
+  margin-bottom: 10px; /* spacing between sections */
+}
+
+/* Section Header */
+.section-header {
+  background-color: #eaeaea; /* Gray when collapsed */
+  color: black;
+  padding: 18px 25px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  border: none;
+}
+
+/* Header when expanded */
+.section-header.expanded {
+  background-color: #116029; /* Green */
+  color: white;
+}
+
+/* Section Content Container */
+.section-body {
+  background-color: white;
+  border-left: 1px solid #e0e0e0;
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Flex Row Container */
+.section-body .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+
+/* Each Column (two per row) */
+.section-body .col-sm-6 {
+  width: 50%;
+  padding: 18px 25px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e6e6e6;
+}
+
+/* Left Label */
+.entry-label {
+  font-weight: 700;
+  color: #333;
+  flex: 1;
+  text-align: left;
+  font-size: 15px;
+}
+
+/* Right Value */
+.entry-value {
+  flex: 1;
+  text-align: right;
+  color: #111;
+  font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .section-body .col-sm-6 {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entry-value {
+    text-align: left;
+    margin-top: 5px;
+  }
+}

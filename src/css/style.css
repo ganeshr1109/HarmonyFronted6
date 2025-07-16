@@ -2587,7 +2587,7 @@ li:hover .megamenu {
 
 	nav>ul>li>a:hover,
 	nav>ul>li.active>a {
-		background-color: #076915;
+		background-color: #ed2227;
 		-webkit-box-shadow: 1px 1px 2px rgba(0, 0, 0, .1);
 		box-shadow: 1px 1px 2px rgba(0, 0, 0, .1);
 		color: #fff;
@@ -3121,7 +3121,7 @@ li:hover .megamenu {
 /*-------------------------------------------------------------------------------------------------------------------------------*/
 /* 06 - FOOTER */
 /*-------------------------------------------------------------------------------------------------------------------------------*/
-footer {
+/*footer {
 	background: #343434;
 	position: relative;
 }
@@ -3329,7 +3329,7 @@ footer .follow {
 	padding: 40px 0;
 }
 
-/*Phones (<768px)*/
+
 @media (max-width: 767px) {
 	.footer-top {
 		padding: 30px 0;
@@ -3340,7 +3340,7 @@ footer .follow {
 		display: block;
 	}
 }
-
+*/
 
 /*-------------------------------------------------------------------------------------------------------------------------------*/
 /* 07 - CATEGORIES MENU */
@@ -4339,8 +4339,8 @@ span.pagination {
   }
 }
 .product-shortcode.style-1 .title {
-	height: 60px;
-	margin-bottom: 10px;
+	height: 45px;
+	margin-bottom: 0px;
 }
 
 .product-shortcode.style-1 .description {

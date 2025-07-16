@@ -1,19 +1,25 @@
 import React, { useEffect, useState } from 'react';
-import './App.css';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useStateContext } from "./context/StateContext.jsx";
 import { AiOutlineShopping, AiOutlineUser, AiOutlineLogout } from 'react-icons/ai';
 import Cart from './Cart';
 import Swal from 'sweetalert2';
-
+import './Header.css';
 
 function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const currentPath = location.pathname;
-  const { showCart, setShowCart, totalQuantity } = useStateContext();
+  const { showCart, setShowCart, cartItems } = useStateContext();
 
   const [hideHeaderTop, setHideHeaderTop] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const user = localStorage.getItem('user');
+    setIsLoggedIn(!!user);
+  }, [location]);
 
   useEffect(() => {
     let lastScroll = window.scrollY;
@@ -36,109 +42,107 @@ function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 🔒 Logout Function
- const handleLogout = () => {
-  Swal.fire({
-    title: 'Are you sure?',
-    text: 'You will be logged out!',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#3085d6',
-    cancelButtonColor: '#d33',
-    confirmButtonText: 'Yes, logout!'
-  }).then((result) => {
-    if (result.isConfirmed) {
-      localStorage.removeItem('user');
-      localStorage.removeItem('token');
-      Swal.fire('Logged out!', 'You have been logged out.', 'success').then(() => {
-        window.location.href = '/login';
-      });
-    }
-  });
-};
+  const handleLogout = () => {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'You will be logged out!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#3085d6',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Yes, logout!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        localStorage.removeItem('user');
+        localStorage.removeItem('token');
+        setIsLoggedIn(false);
+        Swal.fire('Logged out!', 'You have been logged out.', 'success').then(() => {
+          window.location.href = '/login';
+        });
+      }
+    });
+  };
 
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
 
   return (
     <header>
-      {/* Header Top *
-      <div className={`header-top ${hideHeaderTop ? 'hidden' : ''}`}>
-        <div className="content-margins">
-          <div className="row">
-            <div className="col-md-5 hidden-xs hidden-sm">
-              <div className="entry"><b>contact us:</b> <a href="tel:+35235551238745">-----------</a></div>
-              <div className="entry"><b>email:</b> <a href="mailto:office@exzo.com">------------</a></div>
-            </div>
-            <div className="col-md-7 col-md-text-right">
-              <div className="entry">
-                <a className="open-popup" data-rel="1"><b></b></a>&nbsp;&nbsp;
-                <a className="open-popup" data-rel="2"><b></b></a>
-              </div>
-              <div className="hamburger-icon">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-/}
-      {/* Header Bottom */}
       <div className="header-bottom">
         <div className="content-margins">
           <div className="row">
-            <div className="col-xs-3 col-sm-1">
+            <div className="col-xs-6 col-sm-1">
               <Link id="logo" to="/">
                 <img src="/img/logo/logo.png" alt="logo" style={{ height: "53px", width: "165px" }} />
               </Link>
             </div>
 
-            <div className="col-xs-9 col-sm-11 text-right">
+            <div className="col-xs-6 col-sm-11 text-right">
               <div className="nav-wrapper">
                 <div className="nav-close-layer"></div>
-                <nav>
+
+                {/* Hamburger for mobile */}
+                <div className="hamburger-icon" onClick={toggleMobileMenu}>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+
+                {/* Navigation */}
+                <nav className={mobileMenuOpen ? 'mobile-open' : ''}>
                   <ul>
                     <li className={currentPath === '/' ? 'active' : ''}>
-                      <Link to="/">Home</Link>
+                      <Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
                     </li>
                     <li className={currentPath === '/About' ? 'active' : ''}>
-                      <Link to="/About">about us</Link>
+                      <Link to="/About" onClick={() => setMobileMenuOpen(false)}>about us</Link>
                     </li>
                     <li className={`megamenu-wrapper ${currentPath === '/Product' ? 'active' : ''}`}>
-                      <Link to="/Product">products</Link>
+                      <Link to="/Product" onClick={() => setMobileMenuOpen(false)}>products</Link>
                     </li>
                     <li className={currentPath === '/Contact' ? 'active' : ''}>
-                      <Link to="/Contact">Contact</Link>
+                      <Link to="/Contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
                     </li>
 
-                    {/* Cart Icon */}
+                    {/* Cart */}
                     <li>
-                      <a type="button" className="cart-icon" onClick={() => setShowCart(true)}>
-                        <AiOutlineShopping size={22} />
-                        <span className="cart-item-qty">{totalQuantity}</span>
-                      </a>
-                      {showCart && <Cart />}
+                     <a
+  className="cart-icon"
+  onClick={() => {
+    setShowCart(false); // optional if not needed anymore
+    navigate('/cart');
+    setMobileMenuOpen(false); // close mobile menu if open
+  }}
+>
+  <AiOutlineShopping size={22} />
+  <span className="cart-item-qty">{cartItems.length}</span>
+</a>
+
+
                     </li>
 
-                    {/* Profile Icon */}
+                    {/* Profile */}
                     <li>
-                      <a type="button" className="profile-icon" onClick={() => navigate('/Profile')}>
+                      <a className="profile-icon" onClick={() => {
+                        navigate('/Profile');
+                        setMobileMenuOpen(false);
+                      }}>
                         <AiOutlineUser size={22} />
                       </a>
                     </li>
 
-                    {/* Logout Icon */}
-                    <li>
-                      <a type="button" className="logout-icon" onClick={handleLogout}>
-                        <AiOutlineLogout size={22} />
-                      </a>
-                    </li>
+                    {/* Logout */}
+                    {isLoggedIn && (
+                      <li>
+                        <a className="logout-icon" onClick={handleLogout}>
+                          <AiOutlineLogout size={22} />
+                        </a>
+                      </li>
+                    )}
                   </ul>
 
-                  <div className="navigation-title">
-                    Navigation
-                    <div className="hamburger-icon active">
-                      <span></span><span></span><span></span>
-                    </div>
-                  </div>
+                  <div className="navigation-title">Navigation</div>
                 </nav>
               </div>
             </div>

@@ -23,6 +23,9 @@ import Register from './Components/Registration';
 import Profile from './Components/Profile';
 import ForgetPassword from './Components/ForgetPassword';
 import ResetPassword from './Components/ResetPassword';
+import Privacy from './Components/Privacy';
+import RefundPolicy from './Components/RefundPolicy';
+import TandP from './Components/TandP';
 
 function App() {
   return (
@@ -42,8 +45,9 @@ function App() {
          <Route path="/reset-password" element={<ResetPassword />} />
          
          <Route path="/profile" element={<Profile />} />
-         
-        
+         <Route path="/Privacy" element={<Privacy/>}/>
+         <Route path="/RefundPolicy" element={<RefundPolicy/>}/>
+        <Route path="/TandP" element={<TandP/>}/>
         {/*  <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

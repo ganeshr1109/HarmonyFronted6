@@ -11,14 +11,17 @@ const Home = () => {
        
         <Slide />
    
-       <VoltageSelector  />
+     <div style={{ marginTop: '200px' }}></div>
+
+
+
 
       <div className="content-margins grey" style={{ marginTop: '-217px' }}>
         <Product source="home" />
         
       </div>
        
-      <Submail/>
+     
     <Footer/>
      
     </>

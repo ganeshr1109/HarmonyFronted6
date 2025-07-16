@@ -10,34 +10,43 @@ const OrderConfirmationModal = ({
   cartItems,
   total,
   discount = 0,
-  originalTotal = 0
+  originalTotal = 0,
 }) => {
   if (!show) return null;
+
+  // helper to clean price
+  const extractPrice = (priceStr) => {
+    if (!priceStr) return 0;
+    const priceMatch = priceStr.toString().match(/₹?(\d+)/);
+    return priceMatch ? Number(priceMatch[1]) : 0;
+  };
 
   return (
     <div className="meesho-modal-overlay">
       <div className="meesho-modal">
-        <button className="meesho-close-btn" onClick={onClose}>×</button>
+        <button className="meesho-close-btn" onClick={onClose}>
+          ×
+        </button>
+
         <div className="meesho-modal-grid">
-          
           {/* LEFT SECTION */}
           <div className="left-section">
             <h3 className="section-title">Product Details</h3>
             {cartItems.map((item, idx) => (
               <div className="product-card" key={idx}>
-                <div className="delivery-estimate">Estimated Delivery by Sunday, 13th Jul</div>
                 <div className="product-info">
-                  <img src={item.image} alt={item.name} />
+                  <img src={item.image} alt={item.title} />
                   <div className="details">
-                    <span className="mall-badge">Ma⭑ll</span>
-                    <h4>{item.name}</h4>
+                    <h4>{item.title}</h4>
                     <p>
-                      ₹{Number(item.price).toFixed(0)}{' '}
-                      <span className="strike">₹{originalTotal}</span>{' '}
-                      <span className="off">12% Off</span>
+                      ₹{extractPrice(item.price)}{' '}
+                      {item.originalPrice && (
+                        <span className="strike">
+                          ₹{extractPrice(item.originalPrice)}
+                        </span>
+                      )}
                     </p>
-                    <p>Size: {item.size || 'Free Size'} | Qty: {item.quantity}</p>
-                    <p className="seller">Sold by: {item.seller || 'PAVAN E-MARKETING'}</p>
+                    <p>Size: Qty: {item.quantity}</p>
                   </div>
                 </div>
               </div>
@@ -48,13 +57,16 @@ const OrderConfirmationModal = ({
             <div className="address-card">
               <strong>{user.name}</strong>
               <p>{shippingAddress}</p>
-              <p>{user.contact}</p>
+              <p>{user.contact ?? 'No contact info'}</p>
             </div>
           </div>
 
           {/* RIGHT SECTION */}
           <div className="right-section">
-            <h3 className="section-title">Price Details ({cartItems.length} Item{cartItems.length > 1 ? 's' : ''})</h3>
+            <h3 className="section-title">
+              Price Details ({cartItems.length}{' '}
+              {cartItems.length > 1 ? 'Items' : 'Item'})
+            </h3>
 
             <div className="price-row">
               <span>Total Product Price</span>
@@ -84,10 +96,7 @@ const OrderConfirmationModal = ({
             <button className="continue-btn" onClick={onConfirm}>
               Continue
             </button>
-
-           
           </div>
-
         </div>
       </div>
     </div>

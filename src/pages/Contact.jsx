@@ -92,7 +92,8 @@ const Contact = () => {
             style={{ height: '400px', width: '100%', border: 0 }}
             frameBorder="0"
             title="map"
-            src="https://www.google.com/maps/embed/v1/place?q=yalamanchili&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+             src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d7777.032477269655!2d80.203559!3d12.938784!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525c35cf23c0ad%3A0x6fe3aba9933b0347!2sIIT%20Colony%2C%20Pallikaranai%2C%20Chennai%2C%20Tamil%20Nadu%20600100%2C%20India!5e0!3m2!1sen!2sus!4v1752294321522!5m2!1sen!2sus" 
+
           ></iframe>
         </div>
       </div>

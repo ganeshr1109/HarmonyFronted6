@@ -1,0 +1,61 @@
+/* Wrapper for the privacy page content */
+.content-wrapper.privacy-page {
+  font-family: Arial, sans-serif;
+  max-width: 100%;
+  padding: 20px;
+  background: none;
+  box-sizing: border-box;
+}
+
+/* Main title */
+.privacy-title {
+  color: #111;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-transform: none;
+  font-weight: bold;
+  border-bottom: none;
+  padding-bottom: 0px;
+}
+
+/* Paragraph styling */
+.privacy-page p {
+  font-size: 16px;
+  color: #000;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+
+.privacy-page li {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #000;
+}
+
+/* Email links */
+.email-link {
+  color: #0b57d0;
+  text-decoration: underline;
+}
+
+/* Footer section */
+.footer-full-wrapper {
+  width: 100vw;
+  position: relative;
+  left: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .privacy-title {
+    font-size: 24px;
+  }
+
+  .privacy-page p,
+  .privacy-page li {
+    font-size: 16px;
+  }
+}

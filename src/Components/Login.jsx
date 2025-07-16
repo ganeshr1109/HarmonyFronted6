@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Login.css';
+import { AiOutlineEye } from 'react-icons/ai';
+import Footer from '../Footer';
+import Swal from 'sweetalert2'; // ✅ import sweetalert2
 
 const Login = () => {
   const navigate = useNavigate();
   const [form, setForm] = useState({ emailOrContact: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
-
-  
 
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -33,7 +35,7 @@ const Login = () => {
           emailOrContact: form.emailOrContact,
           password: form.password
         })
-      });
+      });;
 
       const data = await res.json();
 
@@ -43,63 +45,114 @@ const Login = () => {
         return;
       }
 
-      // ✅ Store user and token in localStorage
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
 
-      alert('Login successful');
-      navigate('/profile'); // 👉 redirect to Profile
+      // ✅ Success Alert
+      Swal.fire({
+        icon: 'success',
+        title: 'Login Successful!',
+        text: 'Welcome back!',
+        showConfirmButton: false,
+        timer: 1500,
+        position: 'top-end',
+        toast: true,
+      }).then(() => {
+        navigate('/');
+      });
+
     } catch (err) {
       setError('Something went wrong. Please try again.');
+    } finally {
       setLoading(false);
     }
   };
 
+  const wrapperStyle = {
+    width: "100vw",
+    position: "relative",
+    left: 0,
+    margin: 0,
+    padding: 0,
+  };
+
+  const sectionStyle = {
+    width: "100%",
+  };
+const goToPrivacy = () => {
+    navigate('/privacy');
+  };
+  const goToRefundPolicy = () => {
+    navigate('/RefundPolicy');
+  };
+   const goToTandP = () => {
+    navigate('/TandP');
+  };
   return (
-    <div className="login-container">
-      <div className="login-card">
-        <h2 className="login-title">Login</h2>
+    <>
+      <div className="login-wrapper">
+        <div className="login-box">
+          <h2 className="login-title">Sign In</h2>
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+          {error && <p className="login-error">{error}</p>}
 
-        <form onSubmit={handleSubmit} className="login-form">
-          <label>Email or Contact Number</label>
-          <input
-            type="text"
-            name="emailOrContact"
-            value={form.emailOrContact}
-            onChange={handleChange}
-            required
-          />
+          <form className="login-form" onSubmit={handleSubmit}>
+            <input
+              type="text"
+              name="emailOrContact"
+              placeholder="Enter mobile number or email"
+              value={form.emailOrContact}
+              onChange={handleChange}
+            />
 
-          <label>Password</label>
-          <input
-            type="password"
-            name="password"
-            value={form.password}
-            onChange={handleChange}
-            required
-          />
+            <div className="password-field">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="password"
+                placeholder="••••••••"
+                value={form.password}
+                onChange={handleChange}
+              />
+              <span
+                className="eye-icon"
+                onMouseEnter={() => setShowPassword(true)}
+                onMouseLeave={() => setShowPassword(false)}
+              >
+                <AiOutlineEye />
+              </span>
+            </div>
 
-          <button type="submit" className="login-btn" disabled={loading}>
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-        </form>
+            <div className="forgot-link">
+              <span onClick={() => navigate('/forget-password')}>Forgot password?</span>
+            </div>
 
-        <div className="login-footer">
-          <p>
-            New user?{' '}
-            <span onClick={() => navigate('/registration')} className="login-link">
-              Create an account
-            </span>
-          </p>
-          <p className="login-link" onClick={() => navigate('/forget-password')}>
-  Forget password?
-</p>
+            <div className="new-user">
+              New Customer <span onClick={() => navigate('/registration')}>Register Here</span>
+            </div>
+
+            <button className="continue-btn" type="submit" disabled={loading}>
+              {loading ? 'Please wait...' : 'Continue'}
+            </button>
+          </form>
+
+          <div className="terms">
+            By continuing, you agree to Harmony{' '}
+             <a onClick={goToTandP} >Terms and Condition</a>,{' '}
+            <a onClick={goToPrivacy} >Privacy Policy</a> and{' '}
+            <a onClick={goToRefundPolicy} >Refund Policy</a>
+            
+          </div>
         </div>
       </div>
-    </div>
+
+      <div style={wrapperStyle}>
+        <div style={sectionStyle}>
+          <Footer />
+        </div>
+      </div>
+    </>
   );
 };
 
 export default Login;
+

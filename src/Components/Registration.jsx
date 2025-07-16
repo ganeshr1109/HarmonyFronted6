@@ -2,9 +2,18 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../Registration.css';
 import Footer from '../Footer';
+import Swal from 'sweetalert2'; // ✅ Import SweetAlert2
+
+const citiesByState = {
+  Maharashtra: ["Mumbai", "Pune", "Nagpur", "Nashik"],
+  Karnataka: ["Bengaluru", "Mysuru", "Mangaluru"],
+  "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai"],
+  Delhi: ["New Delhi", "Dwarka", "Rohini"]
+};
 
 const Register = () => {
   const navigate = useNavigate();
+
   const [form, setForm] = useState({
     username: '',
     email: '',
@@ -13,21 +22,32 @@ const Register = () => {
     state: '',
     city: '',
     pincode: '',
-    password: ''
+    password: '',
   });
 
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  /* ---------- handlers ---------- */
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+
+    if (name === 'state') {
+      setForm((prev) => ({ ...prev, state: value, city: '' }));
+    } else if (name === 'pincode') {
+      if (/^\d{0,6}$/.test(value)) {
+        setForm((prev) => ({ ...prev, pincode: value }));
+      }
+    } else {
+      setForm((prev) => ({ ...prev, [name]: value }));
+    }
+
     setError('');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const fields = Object.values(form);
-    if (fields.some(field => !field.trim())) {
+    if (Object.values(form).some((field) => !field.trim())) {
       setError('Please fill all fields');
       return;
     }
@@ -45,90 +65,125 @@ const Register = () => {
           address: form.address,
           state: form.state,
           city: form.city,
-          pincode: form.pincode
-        })
+          pincode: form.pincode,
+        }),
       });
 
       const data = await res.json();
-
       if (!res.ok) {
         setError(data.message || 'Registration failed');
         setLoading(false);
         return;
       }
 
-      alert('Registration successful');
-      navigate('/login');
+      // ✅ Show success alert
+      Swal.fire({
+        icon: 'success',
+        title: 'Registration Successful',
+        text: 'You can now log in with your credentials.',
+        showConfirmButton: false,
+        timer: 1800,
+        toast: true,
+        position: 'top-end',
+      }).then(() => {
+        navigate('/login');
+      });
     } catch (err) {
       setError('Something went wrong. Try again.');
+    } finally {
       setLoading(false);
     }
   };
 
+  /* ---------- JSX ---------- */
   return (
     <>
-    <div className="reg-wrapper">
-      <form className="reg-form" onSubmit={handleSubmit}> 
-        <h2>Create Your Account</h2>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+      <div className="reg-wrapper">
+        <form className="reg-form" onSubmit={handleSubmit}>
+          <h2 className="reg-title">Customer Registration</h2>
+          {error && <p className="error-text">{error}</p>}
 
-        <div className="reg-row">
-          <div className="reg-field">
-            <label>Full Name</label>
-            <input type="text" name="username" value={form.username} onChange={handleChange} required />
-          </div>
-          <div className="reg-field">
-            <label>Email</label>
-            <input type="email" name="email" value={form.email} onChange={handleChange} required />
-          </div>
-        </div>
+          <input
+            name="username"
+            placeholder="Full Name"
+            value={form.username}
+            onChange={handleChange}
+            required
+          />
 
-        <div className="reg-row">
-          <div className="reg-field">
-            <label>Contact Number</label>
-            <input type="text" name="contact" value={form.contact} onChange={handleChange} required />
-          </div>
-          <div className="reg-field">
-            <label>Address</label>
-            <input type="text" name="address" value={form.address} onChange={handleChange} required />
-          </div>
-        </div>
+          <input
+            type="email"
+            name="email"
+            placeholder="Email ID"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
 
-        <div className="reg-row">
-          <div className="reg-field">
-            <label>State</label>
-            <input type="text" name="state" value={form.state} onChange={handleChange} required />
-          </div>
-          <div className="reg-field">
-            <label>City</label>
-            <input type="text" name="city" value={form.city} onChange={handleChange} required />
-          </div>
-        </div>
+          <input
+            name="contact"
+            placeholder="Mobile Number"
+            value={form.contact}
+            onChange={handleChange}
+            required
+          />
 
-        <div className="reg-row">
-          <div className="reg-field">
-            <label>Pincode</label>
-            <input type="text" name="pincode" value={form.pincode} onChange={handleChange} required />
-          </div>
-          <div className="reg-field">
-            <label>Password</label>
-            <input type="password" name="password" value={form.password} onChange={handleChange} required />
-          </div>
-        </div>
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
 
-        <button type="submit" className="reg-button" disabled={loading}>
-          {loading ? 'Registering...' : 'Register'}
-        </button>
+          <input
+            name="address"
+            placeholder="Address"
+            value={form.address}
+            onChange={handleChange}
+            required
+          />
 
-        <div style={{ textAlign: 'center', marginTop: '16px' }}>
-          Already have an account?{' '}
-          <span onClick={() => navigate('/login')} style={{ color: '#2874f0', cursor: 'pointer', textDecoration: 'underline' }}>
-            Login
-          </span>
-        </div>
-      </form>
-    </div>
-    <Footer/>
+          <select name="state" value={form.state} onChange={handleChange} required>
+            <option value="" disabled>Select State</option>
+            {Object.keys(citiesByState).map((st) => (
+              <option key={st}>{st}</option>
+            ))}
+          </select>
+
+          <select name="city" value={form.city} onChange={handleChange} required>
+            <option value="" disabled>Select City</option>
+            {form.state &&
+              citiesByState[form.state].map((ct) => (
+                <option key={ct}>{ct}</option>
+              ))}
+          </select>
+
+          <input
+            name="pincode"
+            placeholder="PIN Code"
+            value={form.pincode}
+            onChange={handleChange}
+            maxLength={6}
+            required
+          />
+
+          <p className="signin-link">
+            Already a customer?{' '}
+            <span onClick={() => navigate('/login')}>Sign in</span>
+          </p>
+
+          <button className="reg-button" type="submit" disabled={loading}>
+            {loading ? 'Submitting…' : 'SUBMIT'}
+          </button>
+        </form>
+      </div>
+
+      {/* footer */}
+      <div className="footer-full-wrapper">
+        <Footer />
+      </div>
     </>
   );
 };

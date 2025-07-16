@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Parallax, Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
@@ -6,9 +6,19 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 const Slide = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    handleResize(); // Initial check
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   return (
     <div className="content-margins grey">
-    
       <div className="slider-wrapper">
         <Swiper
           className="swiper-container"
@@ -18,7 +28,10 @@ const Slide = () => {
           parallax={true}
           loop={true}
           autoplay={{ delay: 3000 }}
-          style={{ width: "100%", height: "80vh" }}
+          style={{
+            width: "100%",
+           
+          }}
         >
           {/* Slide 1 */}
           <SwiperSlide>
@@ -34,12 +47,10 @@ const Slide = () => {
                   <div className="col-sm-6" style={{ textAlign: "left" }}>
                     <div
                       className="cell-view page-height"
-                      style={{ height: "530px" }}
+                      style={{ height: isMobile ? "auto" : "530px" }}
                     >
                       <div className="col-xs-b40 col-sm-b80" />
-                      <div data-swiper-parallax-x="-600">
-                        <div className="col-xs-b5" />
-                      </div>
+                      <div data-swiper-parallax-x="-600" />
                       <div data-swiper-parallax-x="-500">
                         <h1 className="h1 light" style={{ color: "black" }}>
                           HY 400
@@ -65,7 +76,6 @@ const Slide = () => {
                             </li>
                           </ul>
                         </div>
-                        <div className="col-xs-b30" />
                       </div>
                       <div data-swiper-parallax-x="-300">
                         <div className="buttons-wrapper">
@@ -75,8 +85,6 @@ const Slide = () => {
                           >
                             BEST PRICE: ₹ 4,999.00
                           </div>
-
-                          {/* Learn More Button */}
                           <a className="button size-2 style-1" href="#">
                             <span className="button-wrapper">
                               <span className="icon">
@@ -91,14 +99,8 @@ const Slide = () => {
                     </div>
                   </div>
                 </div>
-                <div
-                  className="slider-product-preview"
-                  data-swiper-parallax-x="-600"
-                >
-                  <img
-                    src="img/stabilizer image/hy400.png"
-                    alt="HY 400"
-                  />
+                <div className="slider-product-preview" data-swiper-parallax-x="-600">
+                  <img src="img/stabilizer image/hy400.png" alt="HY 400" />
                 </div>
                 <div className="empty-space col-xs-b80 col-sm-b0" />
               </div>
@@ -119,12 +121,10 @@ const Slide = () => {
                   <div className="col-sm-6 col-sm-offset-6 col-sm-text-right">
                     <div
                       className="cell-view page-height"
-                      style={{ height: "530px" }}
+                      style={{ height: isMobile ? "auto" : "530px" }}
                     >
                       <div className="col-xs-b40 col-sm-b80" />
-                      <div data-swiper-parallax-x="-600">
-                        <div className="col-xs-b5" />
-                      </div>
+                      <div data-swiper-parallax-x="-600" />
                       <div data-swiper-parallax-x="-500">
                         <h1 className="h1 light" style={{ color: "black" }}>
                           HY 200
@@ -150,15 +150,12 @@ const Slide = () => {
                             </li>
                           </ul>
                         </div>
-                        <div className="col-xs-b30" />
                       </div>
                       <div data-swiper-parallax-x="-300">
                         <div className="buttons-wrapper">
                           <div className="simple-article size-5 light transparent">
                             BEST PRICE: ₹ 4,999.00
                           </div>
-
-                          {/* Learn More Button */}
                           <a className="button size-2 style-1" href="#">
                             <span className="button-wrapper">
                               <span className="icon">
@@ -177,18 +174,15 @@ const Slide = () => {
                   className="slider-product-preview align-left"
                   data-swiper-parallax-x="-600"
                 >
-                  <img
-                    src="img/stabilizer image/hy200.png"
-                    alt="HY 200"
-                  />
+                  <img src="img/stabilizer image/hy200.png" alt="HY 200" />
                 </div>
                 <div className="empty-space col-xs-b80 col-sm-b0" />
               </div>
             </div>
           </SwiperSlide>
 
-          {/* Pagination Dots */}
-          <div className="swiper-pagination swiper-pagination-white"></div>
+          {/* Pagination */}
+          <div className="swiper-pagination swiper-pagination-white" />
         </Swiper>
       </div>
     </div>
