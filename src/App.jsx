@@ -26,8 +26,11 @@ import ResetPassword from './Components/ResetPassword';
 import Privacy from './Components/Privacy';
 import RefundPolicy from './Components/RefundPolicy';
 import TandP from './Components/TandP';
+import OrderConfirmationModal from './Components/OrderConfirmationModal';
+import OrderSuccess from './Components/OrderSuccess';
 
 function App() {
+  
   return (
     <div className="container-fluid" style={{ paddingLeft: "0px", paddingRight: "0px" }}>
       <Header />
@@ -48,6 +51,9 @@ function App() {
          <Route path="/Privacy" element={<Privacy/>}/>
          <Route path="/RefundPolicy" element={<RefundPolicy/>}/>
         <Route path="/TandP" element={<TandP/>}/>
+        <Route path="/order-confirmation" element={<OrderConfirmationModal/>}/>
+        <Route path="/order-success" element={<OrderSuccess />} />
+
         {/*  <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />

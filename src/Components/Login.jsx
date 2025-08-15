@@ -27,15 +27,12 @@ const Login = () => {
 
     setLoading(true);
 
-      try {
+    try {
       const res = await fetch(`${import.meta.env.VITE_API_URL}/api/users/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          emailOrContact: form.emailOrContact,
-          password: form.password
-        })
-      });;
+        body: JSON.stringify(form),
+      });
 
       const data = await res.json();
 

@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import axios from 'axios';
-import Swal from 'sweetalert2'; // ✅ import SweetAlert2
+import Swal from 'sweetalert2'; // For beautiful alerts
 import Footer from '../Footer';
 
 const ResetPassword = () => {
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Extract the token from the URL query string
   const token = new URLSearchParams(location.search).get('token');
 
   const [newPassword, setNewPassword] = useState('');
@@ -18,18 +20,27 @@ const ResetPassword = () => {
     e.preventDefault();
     setError('');
 
-    if (!token) return setError('Reset token is missing in the URL.');
-    if (newPassword !== confirmPassword) return setError('Passwords do not match.');
+    // Validate presence of token and password match
+    if (!token) {
+      setError('Reset token is missing in the URL.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setError('Passwords do not match.');
+      return;
+    }
 
     try {
       setLoading(true);
-      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/reset-password`, {
+
+      // Send token and new password to backend API to update the password
+      await axios.post(`${import.meta.env.VITE_API_URL}/api/users/reset-password`, {
         token,
         newPassword,
       });
 
-      // ✅ SweetAlert2 Success Toast
-      Swal.fire({
+      // Show success toast then redirect to login page
+      await Swal.fire({
         icon: 'success',
         title: 'Password Reset Successful',
         text: 'You can now log in with your new password.',
@@ -37,9 +48,9 @@ const ResetPassword = () => {
         position: 'top-end',
         timer: 2000,
         showConfirmButton: false,
-      }).then(() => {
-        navigate('/login');
       });
+
+      navigate('/login');
     } catch (err) {
       setError(err.response?.data?.message || 'Reset failed. Try again.');
     } finally {
@@ -64,6 +75,7 @@ const ResetPassword = () => {
               onChange={(e) => setNewPassword(e.target.value)}
               required
               style={styles.input}
+              minLength={6} // Optionally enforce minimum length
             />
             <input
               type="password"
@@ -72,6 +84,7 @@ const ResetPassword = () => {
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
               style={styles.input}
+              minLength={6}
             />
             <button
               type="submit"
@@ -108,7 +121,7 @@ const ResetPassword = () => {
 
 const styles = {
   container: {
-    minHeight: '60vh',
+    minHeight: '87vh',
     background: '#ffffff',
     display: 'flex',
     justifyContent: 'center',
@@ -120,7 +133,7 @@ const styles = {
     padding: '40px 32px',
     borderRadius: '12px',
     width: '100%',
-    maxWidth: '420px',
+    maxWidth: '410px',
     boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
     fontFamily: 'Segoe UI, sans-serif',
   },

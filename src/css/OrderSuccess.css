@@ -1,0 +1,292 @@
+/* ======================================================================
+   GLOBAL STYLES
+   ====================================================================== */
+body,
+.order-success-wrapper {
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+/* Container Setup */
+.order-success-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+  min-height: 100vh;
+}
+
+/* Main Order Card */
+.order-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  max-width: 1000px;
+  width: 100%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+ align-items: flex-start;
+ padding: 40px;
+margin: 60px auto;
+flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .order-card {
+    flex-direction: row;
+  }
+}
+
+/* ======================================================================
+   LEFT SIDE: Customer Info
+   ====================================================================== */
+.order-left1 {
+  padding: 20px;
+  flex: 1;
+  border-bottom: 1px solid #eee;
+}
+
+@media (min-width: 768px) {
+  .order-left1 {
+    border-bottom: none;
+    border-right: 1px solid #eee;
+  }
+}
+
+.order-left1 h2 {
+  color: #111;
+  font-size: 1.75rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.order-left1 p {
+  font-size: 0.9375rem;
+  margin-bottom: 25px;
+  line-height: 1.5;
+ 
+}
+
+.user-info {
+  margin-top: 20px;
+}
+
+.user-info p {
+  font-size: 0.9rem;
+  margin: 5px 0;
+  word-break: break-word;
+  margin-bottom: 12px;
+  text-align: left;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.user-info strong {
+  display: inline-block;
+  width: 90px;
+  font-weight: 600;
+}
+
+/* ======================================================================
+   BUTTONS
+   ====================================================================== */
+.btn1 {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  text-align: center;
+  margin-top: 20px
+}
+
+.btn1.red {
+  background: #cc0000;
+  color: white;
+  display: flex;
+  align-items: flex-start;
+}
+
+.btn1.red:hover {
+  background: #a30000;
+}
+
+.btn1.outline-red {
+  background: white;
+  color: #cc0000;
+  border: 2px solid #cc0000;
+}
+
+.btn1.outline-red:hover {
+  background: #cc0000;
+  color: white;
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* ======================================================================
+   RIGHT SIDE: Order Summary
+   ====================================================================== */
+.order-right1 {
+  padding: 25px 25px 20px;
+  flex: 1;
+  background: #f2f2f2;
+  border-radius: 0 12px 12px 0;
+  text-align: left;
+}
+
+.order-right1 h3 {
+  color: #222;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.order-right1 p {
+  font-size: 0.9rem;
+  margin: 6px 0;
+}
+
+/* Product Summary List */
+.summary-list {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-item {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.summary-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.item-title {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-bottom: 2px;
+}
+
+/* Totals Section */
+.totals {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.totals p {
+  display: flex;
+  justify-content: space-between;
+  margin: 5px 0;
+}
+
+.total-line {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #cc0000;
+  margin-top: 10px;
+}
+
+hr {
+  margin: 10px 0;
+  border: none;
+  border-top: 1px solid #ccc;
+}
+
+/* ======================================================================
+   FALLBACK (No Order Found)
+   ====================================================================== */
+.fallback-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  text-align: center;
+  height: 100vh;
+}
+
+.fallback-container h2 {
+  font-size: 1.5rem;
+  color: #cc0000;
+}
+
+.fallback-container p {
+  font-size: 1rem;
+  margin-top: 10px;
+}
+
+.fallback-container .btn1.red {
+  margin-top: 20px;
+}
+
+/* ======================================================================
+   PRINT FRIENDLY STYLES
+   ====================================================================== */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .order-card, .order-card * {
+    visibility: visible;
+  }
+
+  .order-card {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    width: 90vw;       /* wider width for print */
+    max-width: 1100px; /* max width */
+    padding: 20px 40px;
+    box-shadow: none;
+    background: white;
+    display: flex !important;
+    flex-direction: row !important; /* keep left and right side by side */
+    flex-wrap: nowrap !important;
+    border-radius: 0;
+  }
+
+  .order-left1,
+  .order-right1 {
+    border: none !important;
+    padding: 0 20px;
+  }
+
+  .order-left1 {
+    flex: 1 1 50%;
+  }
+
+  .order-right1 {
+    flex: 1 1 50%;
+    background: none !important;
+    border-radius: 0 !important;
+  }
+
+  .btn1,
+  header,
+  footer,
+  .mt-20 {
+    display: none !important;
+  }
+}

@@ -19,7 +19,7 @@ const Footer = () => {
 
   return (
     <footer className="footer-section container-fluid" id="contact">
-      <div className="row footer-row" style={{ padding: '0 15px', display: 'flex', flexWrap: 'wrap' }}>
+      <div className="row footer-row" style={{ padding: '0 15px', display: 'flex', flexWrap: 'nowrap' }}>
         {/* Address Left */}
         <div
           className="col-md-6 col-lg-5 col-xs-12 padded-class footer-left"

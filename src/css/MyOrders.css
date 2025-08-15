@@ -1,0 +1,66 @@
+.my-orders-container {
+  padding: 20px 40px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.my-orders-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.orders-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.order-card {
+  flex: 1 1 calc(33.33% - 20px);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  min-width: 260px;
+}
+
+.order-id {
+  color: #b30000;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.order-card p {
+  margin: 6px 0;
+  font-size: 14.5px;
+}
+
+.status-badge {
+  background-color: #f0e0a0;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.order-buttons {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  padding: 6px 14px;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.red {
+  background-color: #b30000;
+  color: white;
+  border: none;
+}

@@ -3,15 +3,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 78vh;
+  height: 90vh;
   background-color: #ffffff;
 }
 
 /* Login Card - Bigger */
 .login-box {
   width: 100%;
-  max-width: 480px;
-  min-height: 540px;
+  max-width: 402px;
   background-color: white;
   padding: 50px 40px;
   border-radius: 12px;
@@ -96,10 +95,10 @@
 /* Legal Text */
 .terms {
   font-size: 14px;        /* was 12px */
-  margin-top: 25px;
+ 
   color: #666;
   text-align: center;
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 .terms a {

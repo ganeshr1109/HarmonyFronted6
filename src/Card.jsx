@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Card = ({ product }) => {
-  if (!product || !product.price) return null;
-
+  const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+
+  if (!product || !product.price) return null;
 
   const handleCardClick = () => {
     navigate(`/description/${product.id}`);
@@ -15,15 +16,14 @@ const Card = ({ product }) => {
       <div
         className="product-shortcode style-1 card h-100 p-3"
         onClick={handleCardClick}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
         style={{
           cursor: 'pointer',
           transition: 'box-shadow 0.3s ease',
-        }}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.boxShadow = '0 4px 15px rgba(0,0,0,0.2)';
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.boxShadow = 'none';
+          boxShadow: isHovered
+            ? '0 6px 20px rgba(0, 0, 0, 0.3)' // stronger shadow on hover
+            : undefined, // let default (Bootstrap's) shadow remain
         }}
       >
         {/* 🔹 Label */}
@@ -34,7 +34,8 @@ const Card = ({ product }) => {
         {/* 🔹 Image */}
         <div className="preview-wrapper">
           <div className="preview">
-            <img
+
+  <img
               src={product.image}
               alt={product.title}
               style={{
@@ -60,6 +61,7 @@ const Card = ({ product }) => {
               .map((p, index, arr) => {
                 const cleanPrice = p.replace('₹', '').trim();
                 const isSinglePrice = arr.length === 1;
+
 
                 if (index === 1) {
                   return (
@@ -89,7 +91,8 @@ const Card = ({ product }) => {
                     </span>
                   );
                 } else {
-                  return (
+
+return (
                     <span
                       key={index}
                       style={{

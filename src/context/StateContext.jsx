@@ -1,122 +1,175 @@
-import React, { useEffect, useState, createContext, useContext } from "react";
-import toast from 'react-hot-toast';
+// context/StateContext.js
+import React, { createContext, useContext, useState, useEffect } from "react";
+
+import axios from "axios";
 
 const Context = createContext();
 
 export const StateContext = ({ children }) => {
-  const [showCart, setShowCart] = useState(false);
-  const [cartItems, setCartItems] = useState(() => {
-    const storedItems = localStorage.getItem('cartItems');
-    return storedItems ? JSON.parse(storedItems) : [];
-  });
-  const [totalPrice, setTotalPrice] = useState(() => {
-    return parseFloat(localStorage.getItem('totalPrice')) || 0;
-  });
-  const [totalQuantity, setTotalQuantity] = useState(() => {
-    return parseInt(localStorage.getItem('totalQuantity')) || 0;
-  });
-  const [qty, setQty] = useState(1);
+  const [cartItems, setCartItems] = useState([]);
+  const [totalPrice, setTotalPrice] = useState(0);
+  const [totalQuantity, setTotalQuantity] = useState(0);
 
+  const token = localStorage.getItem("token");
+
+  // 🔹 Fetch cart from backend if logged in
   useEffect(() => {
-    localStorage.setItem('cartItems', JSON.stringify(cartItems));
-    localStorage.setItem('totalPrice', totalPrice.toString());
-    localStorage.setItem('totalQuantity', totalQuantity.toString());
-  }, [cartItems, totalPrice, totalQuantity]);
-
-  const toggleCartItemQuantity = (id, value) => {
-  const product = cartItems.find(item => item.id === id);
-  if (!product) return;
-
-  const updatedItems = cartItems.map(item => {
-    if (item.id === id) {
-      const newQty = value === 'inc' ? item.quantity + 1 : item.quantity - 1;
-      return { ...item, quantity: newQty < 1 ? 1 : newQty };
+    if (token) {
+      axios
+        .get(`${import.meta.env.VITE_API_URL}/api/cart`, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        .then((res) => {
+          const cartArray = Array.isArray(res.data) ? res.data : (res.data.cart || []);
+          setCartItems(cartArray);
+          calcTotals(cartArray);
+        })
+        .catch((err) => console.error("Error loading cart:", err));
     }
-    return item;
-  });
+  }, [token]);
 
-  // Correct reduce usage to calculate total price and quantity
-  const newTotalPrice = updatedItems.reduce((acc, item) => {
-    const price = parseFloat(item.price.replace(/,/g, ""));
-    return acc + price * item.quantity;
-  }, 0);
-
-  const newTotalQty = updatedItems.reduce((acc, item) => acc + item.quantity, 0);
-
-  console.log(newTotalPrice, 'newTotalPrice');
-  console.log(newTotalQty, 'newTotalQty');
-
-  setCartItems(updatedItems);
-  setTotalPrice(newTotalPrice);
-  setTotalQuantity(newTotalQty);
-};
-
-
- const onRemove = (product) => {
-  const filtered = cartItems.filter(item => item.id !== product.id);
-
-  const newTotalPrice = filtered.reduce((acc, item) => {
-    const price = parseFloat(item.price.toString().replace(/,/g, ""));
-    return acc + price * item.quantity;
-  }, 0);
-
-  const newTotalQty = filtered.reduce((acc, item) => acc + item.quantity, 0);
-
-  setCartItems(filtered);
-  setTotalPrice(newTotalPrice);
-  setTotalQuantity(newTotalQty);
-};
-
-
-  const onAdd = (product, quantity) => {
-  const existing = cartItems.find(item => item.id === product.id);
-  let updatedCart;
-
-  if (existing) {
-    updatedCart = cartItems.map(item =>
-      item.id === product.id
-        ? { ...item, quantity: item.quantity + quantity }
-        : item
-    );
-  } else {
-    updatedCart = [...cartItems, { ...product, quantity }];
+  const calcTotals = (items) => {
+  if (!Array.isArray(items)) {
+    console.error("calcTotals expected an array but got:", items);
+    setTotalPrice(0);
+    setTotalQuantity(0);
+    return;
   }
 
-  // Convert string price with commas to float before calculation
-  const newTotalPrice = updatedCart.reduce((acc, item) => {
-    const price = parseFloat(item.price.toString().replace(/,/g, ""));
-    return acc + price * item.quantity;
+  const totalP = items.reduce((acc, item) => {
+    // make sure price is numeric
+    const cleanPrice = parseFloat(String(item.price).replace(/,/g, "")) || 0;
+    const qty = Number(item.quantity) || 0;
+    return acc + cleanPrice * qty;
   }, 0);
 
-  const newTotalQty = updatedCart.reduce((acc, item) => acc + item.quantity, 0);
+  const totalQ = items.reduce((acc, item) => acc + (Number(item.quantity) || 0), 0);
 
-  setCartItems(updatedCart);
-  setTotalPrice(newTotalPrice);
-  setTotalQuantity(newTotalQty);
-  toast.success(`${quantity} ${product.title} added to cart.`);
+  setTotalPrice(totalP);
+  setTotalQuantity(totalQ);
 };
 
 
-  const incQnty = () => setQty(prev => prev + 1);
-  const decQnty = () => setQty(prev => (prev - 1 < 1 ? 1 : prev - 1));
+  const onAdd = async (product, quantity) => {
+    if (token) {
+      // Logged-in: Save to DB
+      try {
+        await axios.post(
+          `${import.meta.env.VITE_API_URL}/api/cart`,
+          { product_id: product.id, quantity },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        // Refresh cart from server
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/cart`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const cartArray = Array.isArray(res.data) ? res.data : (res.data.cart || []);
+        setCartItems(cartArray);
+        calcTotals(cartArray);
+      } catch (err) {
+        console.error("Error adding to cart:", err);
+      }
+    } else {
+      // Guest: Local state
+      const updatedCart = [...cartItems];
+      const index = updatedCart.findIndex((item) => item.id === product.id);
+
+      if (index > -1) {
+        updatedCart[index].quantity += quantity;
+      } else {
+        updatedCart.push({ ...product, quantity });
+      }
+      setCartItems(updatedCart);
+      localStorage.setItem("cart", JSON.stringify(updatedCart));
+      calcTotals(updatedCart);
+    }
+  };
+
+ const toggleCartItemQuantity = async (id, action) => {
+  if (token) {
+    try {
+      // find current item
+      const currentItem = cartItems.find(
+        (item) => item.product_id === id || item.id === id
+      );
+      if (!currentItem) return;
+
+      const newQty =
+        action === "inc"
+          ? currentItem.quantity + 1
+          : Math.max(currentItem.quantity - 1, 1); // never below 1
+
+      // send absolute quantity
+      await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/cart`,
+        { product_id: id, quantity: newQty },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/cart`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const cartArray = Array.isArray(res.data) ? res.data : res.data.cart || [];
+      setCartItems(cartArray);
+      calcTotals(cartArray);
+    } catch (err) {
+      console.error("Error updating cart quantity:", err);
+    }
+  } else {
+    // guest logic stays as before
+    const updatedCart = cartItems.map((item) => {
+      if (item.id === id) {
+        return {
+          ...item,
+          quantity: action === "inc"
+            ? item.quantity + 1
+            : Math.max(item.quantity - 1, 1),
+        };
+      }
+      return item;
+    });
+    setCartItems(updatedCart);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    calcTotals(updatedCart);
+  }
+};
+
+
+  const onRemove = async (product) => {
+    if (token) {
+      try {
+        await axios.delete(
+          `${import.meta.env.VITE_API_URL}/api/cart/${product.id}`,
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/cart`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const cartArray = Array.isArray(res.data) ? res.data : (res.data.cart || []);
+        setCartItems(cartArray);
+        calcTotals(cartArray);
+      } catch (err) {
+        console.error("Error removing item:", err);
+      }
+    } else {
+      const updatedCart = cartItems.filter((item) => item.id !== product.id);
+      setCartItems(updatedCart);
+      localStorage.setItem("cart", JSON.stringify(updatedCart));
+      calcTotals(updatedCart);
+    }
+  };
 
   return (
-    <Context.Provider value={{
-      showCart,
-      setShowCart,
-      cartItems,
-      setCartItems,
-      totalPrice,
-      setTotalPrice,
-      totalQuantity,
-      setTotalQuantity,
-      qty,
-      incQnty,
-      decQnty,
-      onAdd,
-      toggleCartItemQuantity,
-      onRemove,
-    }}>
+    <Context.Provider
+      value={{
+        cartItems,
+        totalPrice,
+        totalQuantity,
+        onAdd,
+        toggleCartItemQuantity,
+        onRemove,
+      }}
+    >
       {children}
     </Context.Provider>
   );
